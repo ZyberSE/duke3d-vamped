@@ -1,0 +1,29 @@
+# Shared make information between Build engine and games
+
+ENGINELIB=libengine.a
+EDITORLIB=libbuild.a
+
+BUILDCFLAGS=
+BUILDCXXFLAGS=
+BUILDCPPFLAGS=
+BUILDLDFLAGS=-lm
+
+# Amiga is the only supported target.
+RENDERTYPE=AMIGA
+EXESUFFIX=$(AMISUFFIX)
+
+# The x86 inline assembly this toggle used to gate is gone; kept as a no-op
+# knob since build.sh still passes USE_ASM=0 explicitly.
+USE_ASM=0
+
+BUILDCPPFLAGS+= -DRENDERTYPE$(RENDERTYPE)=1
+
+ifneq (0,$(USE_POLYMOST))
+  BUILDCPPFLAGS+= -DUSE_POLYMOST=$(USE_POLYMOST)
+endif
+ifneq (0,$(USE_OPENGL))
+  BUILDCPPFLAGS+= -DUSE_OPENGL=$(USE_OPENGL)
+endif
+ifneq (0,$(USE_ASM))
+  BUILDCPPFLAGS+= -DUSE_ASM=$(USE_ASM)
+endif

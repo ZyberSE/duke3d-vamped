@@ -1,0 +1,45 @@
+# Build Engine dependencies
+#
+$(SRC)/a-c.$o: $(SRC)/a-c.c $(INC)/compat.h $(SRC)/a.h
+$(SRC)/a.$o: $(SRC)/a.$(asm)
+$(SRC)/asmprot.$o: $(SRC)/asmprot.c $(SRC)/a.h
+$(SRC)/baselayer.$o: $(SRC)/baselayer.c $(INC)/build.h $(INC)/compat.h $(INC)/osd.h $(INC)/baselayer.h $(SRC)/baselayer_priv.h
+$(SRC)/build.$o: $(SRC)/build.c $(INC)/build.h $(SRC)/engine_priv.h $(INC)/compat.h $(INC)/pragmas.h $(INC)/osd.h $(INC)/cache1d.h $(INC)/editor.h $(INC)/baselayer.h
+$(SRC)/cache1d.$o: $(SRC)/cache1d.c $(INC)/build.h $(INC)/compat.h $(INC)/cache1d.h $(INC)/pragmas.h $(SRC)/kplib.h
+$(SRC)/compat.$o: $(SRC)/compat.c $(INC)/compat.h
+$(SRC)/config.$o: $(SRC)/config.c $(INC)/build.h $(INC)/compat.h $(INC)/editor.h $(INC)/osd.h $(INC)/scriptfile.h $(INC)/baselayer.h
+$(SRC)/crc32.$o: $(SRC)/crc32.c $(INC)/crc32.h
+$(SRC)/defs.$o: $(SRC)/defs.c $(INC)/build.h $(INC)/compat.h $(INC)/baselayer.h $(INC)/scriptfile.h
+$(SRC)/engine.$o: $(SRC)/engine.c $(INC)/build.h $(INC)/compat.h $(INC)/pragmas.h $(INC)/cache1d.h $(SRC)/a.h $(INC)/osd.h $(INC)/crc32.h $(INC)/baselayer.h $(SRC)/baselayer_priv.h $(SRC)/engine_priv.h $(INC)/scriptfile.h
+$(SRC)/kplib.$o: $(SRC)/kplib.c
+$(SRC)/mmulti.$o: $(SRC)/mmulti.c $(INC)/build.h $(INC)/compat.h $(INC)/mmulti.h $(INC)/baselayer.h
+$(SRC)/osd.$o: $(SRC)/osd.c $(INC)/build.h $(INC)/compat.h $(INC)/osd.h $(INC)/baselayer.h
+# MSC2 (opus review round 3, P2): these Amiga-only files had NO entries
+# here at all (the whole __AMIGA__-only file family never did), so make
+# never rebuilds them from a header-only edit -- the documented rm-list
+# convention (tasks/plan-msc2.md section 4, tasks/lessons.md) is the real
+# safety net for THIS family regardless of these lines. Added anyway so a
+# plain incremental `make` at least catches the specific case msc_crc.h
+# was introduced to guard against: a shared header edited without the
+# corresponding .c also changing.
+$(SRC)/mag16.$o: $(SRC)/mag16.c $(SRC)/mag16.h $(SRC)/msc_crc.h $(SRC)/msc_validate.h $(SRC)/spanir_math.h $(INC)/compat.h $(INC)/build.h $(INC)/baselayer.h $(SRC)/dxt1pack.h
+$(SRC)/a16.$o: $(SRC)/a16.c $(SRC)/mag16.h $(INC)/compat.h $(INC)/build.h $(INC)/baselayer.h
+$(SRC)/magpoly.$o: $(SRC)/magpoly.c $(SRC)/mag16.h $(SRC)/magpoly.h $(SRC)/spanir_math.h $(INC)/compat.h $(INC)/build.h $(INC)/baselayer.h $(SRC)/dxt1pack.h
+$(SRC)/dxt1pack.$o: $(SRC)/dxt1pack.c $(SRC)/dxt1pack.h
+$(SRC)/pragmas.$o: $(SRC)/pragmas.c $(INC)/compat.h
+$(SRC)/scriptfile.$o: $(SRC)/scriptfile.c $(INC)/build.h $(INC)/compat.h $(INC)/scriptfile.h $(INC)/cache1d.h
+$(SRC)/smalltextfont.$o: $(SRC)/smalltextfont.c
+$(SRC)/talltextfont.$o: $(SRC)/talltextfont.c
+$(SRC)/textfont.$o: $(SRC)/textfont.c
+$(SRC)/version-auto.$o: $(SRC)/version-auto.c
+$(SRC)/version.$o: $(SRC)/version.c
+$(SRC)/amilayer.$o: $(SRC)/amilayer.c $(INC)/build.h $(INC)/compat.h $(INC)/pragmas.h $(INC)/osd.h $(SRC)/a.h
+
+# Tools
+$(TOOLS)/arttool.$o: $(TOOLS)/arttool.cc
+$(TOOLS)/kextract.$o: $(TOOLS)/kextract.c $(INC)/compat.h
+$(TOOLS)/kgroup.$o: $(TOOLS)/kgroup.c $(INC)/compat.h
+$(TOOLS)/klist.$o: $(TOOLS)/klist.c $(INC)/compat.h $(INC)/crc32.h
+$(TOOLS)/transpal.$o: $(TOOLS)/transpal.c $(INC)/compat.h $(INC)/pragmas.h
+$(TOOLS)/wad2art.$o: $(TOOLS)/wad2art.c $(INC)/compat.h $(INC)/pragmas.h
+$(TOOLS)/wad2map.$o: $(TOOLS)/wad2map.c $(INC)/compat.h $(INC)/pragmas.h
